@@ -255,6 +255,13 @@ label ending_loop:
 
 
 ## Thẻ kết thúc
+style card_num:
+    font phut59_font("ui")
+    size 26
+    color "#9a917e"
+    kerning 3.0
+    xalign 0.5
+
 screen ending_card(kicker, title, code):
     zorder 150
     add Solid("#07080ae6")

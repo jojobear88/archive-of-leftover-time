@@ -12,81 +12,81 @@ init python:
     renpy.music.register_channel("sfx2", mixer="sfx", loop=False)
     renpy.music.register_channel("drone", mixer="ambient", loop=True, tight=True)
 
-## Âm thanh --------------------------------------------------------------------
-define audio.amb_calm     = "audio/amb/vault_calm.wav"
-define audio.amb_flicker  = "audio/amb/vault_flicker.wav"
+
+define audio.amb_calm = "audio/amb/vault_calm.wav"
+define audio.amb_flicker = "audio/amb/vault_flicker.wav"
 define audio.amb_collapse = "audio/amb/vault_collapse.wav"
 
-define audio.theme   = "audio/music/ledger_theme.wav"
-define audio.echoes  = "audio/music/echoes.wav"
+define audio.theme = "audio/music/ledger_theme.wav"
+define audio.echoes = "audio/music/echoes.wav"
 define audio.release = "audio/music/release.wav"
 
-define audio.tick        = "audio/sfx/tick.wav"
+define audio.tick = "audio/sfx/tick.wav"
 define audio.clock_stall = "audio/sfx/clock_stall.wav"
-define audio.door        = "audio/sfx/door.wav"
-define audio.drip        = "audio/sfx/drip.wav"
-define audio.beep        = "audio/sfx/beep.wav"
-define audio.error       = "audio/sfx/error.wav"
-define audio.glitch      = "audio/sfx/glitch.wav"
-define audio.page        = "audio/sfx/page.wav"
+define audio.door = "audio/sfx/door.wav"
+define audio.drip = "audio/sfx/drip.wav"
+define audio.beep = "audio/sfx/beep.wav"
+define audio.error = "audio/sfx/error.wav"
+define audio.glitch = "audio/sfx/glitch.wav"
+define audio.page = "audio/sfx/page.wav"
 define audio.pages_storm = "audio/sfx/pages_storm.wav"
-define audio.resonance   = "audio/sfx/resonance.wav"
-define audio.pullback    = "audio/sfx/pullback.wav"
-define audio.thud        = "audio/sfx/thud.wav"
-define audio.pen         = "audio/sfx/pen.wav"
-define audio.powerup     = "audio/sfx/powerup.wav"
-define audio.powerdown   = "audio/sfx/powerdown.wav"
-define audio.static      = "audio/sfx/static.wav"
-define audio.wings       = "audio/sfx/wings.wav"
-define audio.footsteps   = "audio/sfx/footsteps.wav"
+define audio.resonance = "audio/sfx/resonance.wav"
+define audio.pullback = "audio/sfx/pullback.wav"
+define audio.thud = "audio/sfx/thud.wav"
+define audio.pen = "audio/sfx/pen.wav"
+define audio.powerup = "audio/sfx/powerup.wav"
+define audio.powerdown = "audio/sfx/powerdown.wav"
+define audio.static = "audio/sfx/static.wav"
+define audio.wings = "audio/sfx/wings.wav"
+define audio.footsteps = "audio/sfx/footsteps.wav"
 define audio.heavy_steps = "audio/sfx/heavy_steps.wav"
-define audio.crystal     = "audio/sfx/crystal.wav"
-define audio.clank       = "audio/sfx/clank.wav"
-define audio.alarm       = "audio/sfx/alarm.wav"
-define audio.chime       = "audio/sfx/chime.wav"
+define audio.crystal = "audio/sfx/crystal.wav"
+define audio.clank = "audio/sfx/clank.wav"
+define audio.alarm = "audio/sfx/alarm.wav"
+define audio.chime = "audio/sfx/chime.wav"
 
 define config.main_menu_music = audio.theme
 
-## Biến trạng thái -------------------------------------------------------------
+
 default day = 1
-default chapter_no = 0
-default chapter_name = ""
+default shown_day = 0
+default day_note = ""
 default hud_on = False
 default mood_state = "none"
 
-## Điểm "thừa nhận": mỗi lần Kraft chịu nhìn thẳng vào sự thật thay vì né tránh.
+
 default truth = 0
-## Lựa chọn với từng kỷ vật (giữ lời hứa sửa / nói thật).
+
 default promise = { }
 
 default persistent.endings = set()
 default persistent.loops = 0
 
-## Nhân vật --------------------------------------------------------------------
-## Kraft kể chuyện ở ngôi thứ nhất: lời dẫn dùng narrator, lời nói thành tiếng dùng k.
+
+
 
 define narrator = Character(None, what_color="#ddd3bf", ctc="ctc_blink", ctc_position="nestled")
 define k = Character("Kraft", image="kraft", who_color="#3a2b12", ctc="ctc_blink", ctc_position="nestled")
 define k_think = Character(None, what_color="#b9c6e6", what_italic=True, what_prefix="“", what_suffix="”", ctc="ctc_blink", ctc_position="nestled")
 
-define m  = Character("Mara",    image="mara",    who_color="#1d4a52", ctc="ctc_blink", ctc_position="nestled")
-define t  = Character("Tarek",   image="tarek",   who_color="#7a3410", ctc="ctc_blink", ctc_position="nestled")
-define v  = Character("Vespera", image="vespera", who_color="#6b1022", ctc="ctc_blink", ctc_position="nestled")
-define b  = Character("Borin",   image="borin",   who_color="#4b3a20", ctc="ctc_blink", ctc_position="nestled")
+define m = Character("Mara",    image="mara",    who_color="#1d4a52", ctc="ctc_blink", ctc_position="nestled")
+define t = Character("Tarek",   image="tarek",   who_color="#7a3410", ctc="ctc_blink", ctc_position="nestled")
+define v = Character("Vespera", image="vespera", who_color="#6b1022", ctc="ctc_blink", ctc_position="nestled")
+define b = Character("Borin",   image="borin",   who_color="#4b3a20", ctc="ctc_blink", ctc_position="nestled")
 
-## Cameo: trước khi hai cậu nhóc gọi tên nhau, Kraft chỉ biết họ qua ngoại hình.
-define kosu_u   = Character("Nhóc lông cam vằn", who_color="#8a4a08", what_color="#cfd8e3", ctc="ctc_blink", ctc_position="nestled")
+
+define kosu_u = Character("Nhóc lông cam vằn", who_color="#8a4a08", what_color="#cfd8e3", ctc="ctc_blink", ctc_position="nestled")
 define jinpei_u = Character("Nhóc lông gấu",     who_color="#3e2a18", what_color="#cfd8e3", ctc="ctc_blink", ctc_position="nestled")
-define kosu     = Character("Kosu",   who_color="#8a4a08", what_color="#cfd8e3", ctc="ctc_blink", ctc_position="nestled")
-define jinpei   = Character("Jinpei", who_color="#3e2a18", what_color="#cfd8e3", ctc="ctc_blink", ctc_position="nestled")
+define kosu = Character("Kosu",   who_color="#8a4a08", what_color="#cfd8e3", ctc="ctc_blink", ctc_position="nestled")
+define jinpei = Character("Jinpei", who_color="#3e2a18", what_color="#cfd8e3", ctc="ctc_blink", ctc_position="nestled")
 
-## Dư chấn (chương 13): giọng nhạt, ánh bạc.
+
 define em = Character("Mara · dư chấn",    who_color="#1d4a52", what_color="#d6ccf0", ctc="ctc_blink", ctc_position="nestled")
 define et = Character("Tarek · dư chấn",   who_color="#7a3410", what_color="#d6ccf0", ctc="ctc_blink", ctc_position="nestled")
 define ev = Character("Vespera · dư chấn", who_color="#6b1022", what_color="#d6ccf0", ctc="ctc_blink", ctc_position="nestled")
 define eb = Character("Borin · dư chấn",   who_color="#4b3a20", what_color="#d6ccf0", ctc="ctc_blink", ctc_position="nestled")
 
-## Tiếng vọng bộ đàm trong ký ức.
+
 define radio = Character("Bộ đàm · ca trực cuối", who_color="#5a1d1d", what_color="#e7b3a8", what_italic=True, ctc="ctc_blink", ctc_position="nestled")
 
 image ctc_blink:
@@ -97,15 +97,23 @@ image ctc_blink:
         linear 0.5 alpha 1.0
         repeat
 
-## Chân dung bên của Kraft (hiện trong khung thoại khi Kraft nói thành tiếng).
+
+
+
+
 image side kraft = Composite(
     (232, 232),
-    (0, 0), Solid("#0e1114"),
-    (6, 6), Transform("images/chara/kraft.webp", crop=(250, 30, 330, 330), size=(220, 220)),
     (0, 0), Frame("gui/panel_small.png", 14, 14, 14, 14),
+    (6, 6), Solid("#6f6048", xysize=(220, 220)),
+    (6, 6), Transform("images/chara/kraft.webp", crop=(250, 30, 330, 330), size=(220, 220),
+                      matrixcolor=BrightnessMatrix(0.05)),
+    (4, 4), Solid("#b08d57", xysize=(224, 2)),
+    (4, 226), Solid("#b08d57", xysize=(224, 2)),
+    (4, 4), Solid("#b08d57", xysize=(2, 224)),
+    (226, 4), Solid("#b08d57", xysize=(2, 224)),
     )
 
-## Vị trí nhân vật --------------------------------------------------------------
+
 transform char_center:
     xanchor 0.5 xpos 0.5 yanchor 0.0 ypos 40
 
@@ -119,10 +127,12 @@ transform enter_soft:
     alpha 0.0 yoffset 18
     easein 0.7 alpha 1.0 yoffset 0
 
-transform leave_soft:
-    easeout 0.6 alpha 0.0 yoffset 12
 
-## Nhân vật "dư chấn": nhạt dần, ánh tím bạc, thở chậm.
+
+
+define leave_soft = Dissolve(0.6)
+
+
 transform ghostly:
     matrixcolor TintMatrix("#cbbcff") * SaturationMatrix(0.3) * BrightnessMatrix(0.05)
     alpha 0.0
@@ -132,10 +142,10 @@ transform ghostly:
         ease 2.4 alpha 0.82 yoffset 0
         repeat
 
-transform ghost_fade:
-    easeout 2.5 alpha 0.0 yoffset -30
 
-## Nhân vật mất ổn định (ngày 5–6): thỉnh thoảng lệch sóng.
+define ghost_fade = Dissolve(2.5)
+
+
 transform unstable:
     block:
         pause 3.2
@@ -154,16 +164,16 @@ transform shake_small:
     linear 0.05 xoffset -3
     linear 0.05 xoffset 0
 
-## Rung toàn màn hình
+
 define hpunch_soft = Move((8, 0), (-8, 0), .08, bounce=True, repeat=True, delay=.4)
 define flash_white = Fade(0.08, 0.0, 0.5, color="#fff")
 define flash_violet = Fade(0.1, 0.0, 0.8, color="#b9a2ff")
 define slow_dissolve = Dissolve(1.6)
 define long_dissolve = Dissolve(3.0)
 
-## =============================================================================
-##  NỀN: 3 trạng thái ánh sáng (Baseline / Flickering / Collapse) + Warm (kết)
-## =============================================================================
+
+
+
 
 transform bg_flicker_tf:
     matrixcolor TintMatrix("#c4dcff") * SaturationMatrix(0.75) * BrightnessMatrix(-0.06)
@@ -204,25 +214,25 @@ transform bg_menu_warm_tf:
         ease 16.0 xalign 0.65
         repeat
 
-image bg counter          = "images/bg/bg_vault_counter.webp"
-image bg counter flicker  = At("images/bg/bg_vault_counter.webp", bg_flicker_tf)
+image bg counter = "images/bg/bg_vault_counter.webp"
+image bg counter flicker = At("images/bg/bg_vault_counter.webp", bg_flicker_tf)
 image bg counter collapse = At("images/bg/bg_vault_counter.webp", bg_collapse_tf)
-image bg counter warm     = At("images/bg/bg_vault_counter.webp", bg_warm_tf)
+image bg counter warm = At("images/bg/bg_vault_counter.webp", bg_warm_tf)
 
-image bg shelf            = "images/bg/bg_shelf_archive.webp"
-image bg shelf flicker    = At("images/bg/bg_shelf_archive.webp", bg_flicker_tf)
-image bg shelf collapse   = At("images/bg/bg_shelf_archive.webp", bg_collapse_tf)
+image bg shelf = "images/bg/bg_shelf_archive.webp"
+image bg shelf flicker = At("images/bg/bg_shelf_archive.webp", bg_flicker_tf)
+image bg shelf collapse = At("images/bg/bg_shelf_archive.webp", bg_collapse_tf)
 
-image bg door             = "images/bg/bg_vault_door_gap.webp"
-image bg door flicker     = At("images/bg/bg_vault_door_gap.webp", bg_flicker_tf)
-image bg door collapse    = At("images/bg/bg_vault_door_gap.webp", bg_collapse_tf)
-image bg door warm        = At("images/bg/bg_vault_door_gap.webp", bg_warm_tf)
+image bg door = "images/bg/bg_vault_door_gap.webp"
+image bg door flicker = At("images/bg/bg_vault_door_gap.webp", bg_flicker_tf)
+image bg door collapse = At("images/bg/bg_vault_door_gap.webp", bg_collapse_tf)
+image bg door warm = At("images/bg/bg_vault_door_gap.webp", bg_warm_tf)
 
 image black_soft = Solid("#07080a")
 
-## =============================================================================
-##  LỚP HIỆU ỨNG (layer fx)
-## =============================================================================
+
+
+
 
 image fx dust = SnowBlossom(Transform("images/fx/dust.png", zoom=0.32, alpha=0.45),
     count=46, border=40, xspeed=(-14, 14), yspeed=(-16, 12), start=0, fast=True)
@@ -290,18 +300,18 @@ image fx scanlines = Transform(Tile("images/fx/scanlines.png", size=(1920, 1080)
 init python:
 
     _MOOD_FX = {
-        "none":     [],
-        "calm":     ["fx dust", "fx vignette_soft"],
-        "flicker":  ["fx motes_cyan", "fx dust", "fx flickerdark", "fx vignette"],
-        "collapse": ["fx ash", "fx motes_violet", "fx grain", "fx flickerdark", "fx vignette"],
-        "echo":     ["fx motes_violet", "fx grain", "fx vignette"],
-        "warm":     ["fx warmglow", "fx dust_warm", "fx vignette_soft"],
-        "dark":     ["fx grain", "fx vignette"],
-    }
+    "none":     [],
+    "calm":     ["fx dust", "fx vignette_soft"],
+    "flicker":  ["fx motes_cyan", "fx dust", "fx flickerdark", "fx vignette"],
+    "collapse": ["fx ash", "fx motes_violet", "fx grain", "fx flickerdark", "fx vignette"],
+    "echo":     ["fx motes_violet", "fx grain", "fx vignette"],
+    "warm":     ["fx warmglow", "fx dust_warm", "fx vignette_soft"],
+    "dark":     ["fx grain", "fx vignette"],
+}
     _MOOD_AMB = {
-        "calm": audio.amb_calm, "flicker": audio.amb_flicker, "collapse": audio.amb_collapse,
-        "echo": audio.amb_collapse, "dark": audio.amb_collapse,
-    }
+    "calm": audio.amb_calm, "flicker": audio.amb_flicker, "collapse": audio.amb_collapse,
+    "echo": audio.amb_collapse, "dark": audio.amb_collapse,
+}
 
     def mood(state, ambient=True, fade=2.0):
         """Đặt lớp hiệu ứng + âm nền theo trạng thái ánh sáng."""
@@ -316,19 +326,19 @@ init python:
             else:
                 renpy.music.stop(channel="ambient", fadeout=fade)
 
-## =============================================================================
-##  CG: 7 CG có sẵn + 7 CG dựng bằng layer (bổ sung theo bảng phân cảnh)
-## =============================================================================
 
-image cg mara_clock    = "images/cg/cg_mara_mercury_clock.webp"
-image cg ledger        = "images/cg/cg_ledger_unassigned.webp"
+
+
+
+image cg mara_clock = "images/cg/cg_mara_mercury_clock.webp"
+image cg ledger = "images/cg/cg_ledger_unassigned.webp"
 image cg tarek_compass = "images/cg/cg_tarek_compass_lock.webp"
-image cg vespera_core  = "images/cg/cg_vespera_split_core.webp"
-image cg diag_full     = "images/cg/cg_diag_memory_full.webp"
-image cg borin_print   = "images/cg/cg_borin_fingerprint.webp"
-image cg ending        = "images/cg/cg_ending_bittersweet.webp"
+image cg vespera_core = "images/cg/cg_vespera_split_core.webp"
+image cg diag_full = "images/cg/cg_diag_memory_full.webp"
+image cg borin_print = "images/cg/cg_borin_fingerprint.webp"
+image cg ending = "images/cg/cg_ending_bittersweet.webp"
 
-## --- Ch.8: ánh đèn pin quét qua khe cửa (cameo Kosu & Jinpei) -----------------
+
 image cameo_kids_raw = Fixed(
     Transform("images/chara/jinpei.webp", zoom=0.5, xpos=800, ypos=300),
     Transform("images/chara/kosu.webp", zoom=0.52, xpos=640, ypos=285),
@@ -378,7 +388,7 @@ image cg cameo_gap:
         "images/fx/beam.png"
         beam_sweep
 
-## --- Ch.9: Kraft bị kéo ngược vào vùng đệm --------------------------------------
+
 transform pull_main:
     xanchor 0.5 xpos 860 yanchor 0.0 ypos 150 zoom 0.82
     matrixcolor SaturationMatrix(0.5) * BrightnessMatrix(-0.08)
@@ -434,7 +444,7 @@ image cg threshold:
     contains:
         "images/fx/vignette.png"
 
-## --- Ch.10: kệ lọ cộng hưởng 59.00Hz ---------------------------------------------
+
 transform jar_pulse(d):
     blend "add"
     xanchor 0.5 yanchor 0.5
@@ -499,7 +509,7 @@ image cg shelf_resonance:
     contains:
         "images/fx/vignette.png"
 
-## --- Ch.11: bản vẽ kết cấu bị vùi lấp ------------------------------------------
+
 transform stamp_in:
     xanchor 0.5 yanchor 0.5 xpos 920 ypos 540 rotate -9
     alpha 0.0 zoom 1.6
@@ -520,13 +530,13 @@ image cg blueprint:
     contains:
         "images/cg/parts/blueprint_base.png"
     contains:
-        Text("MẶT ĐẤT ±0 m", size=24, color="#e6f0ffcc", font=phut59_font("mono"))
+        LText("MẶT ĐẤT ±0 m", size=24, color="#e6f0ffcc", font=phut59_font("mono"))
         xpos 96 ypos 112
     contains:
-        Text("SẢNH VÉ · TUYẾN DÂN CƯ", size=24, color="#e6f0ffcc", font=phut59_font("mono"))
+        LText("SẢNH VÉ · TUYẾN DÂN CƯ", size=24, color="#e6f0ffcc", font=phut59_font("mono"))
         xpos 610 ypos 205
     contains:
-        Text("TRỤC CẦU THANG SẮT", size=22, color="#e6f0ffaa", font=phut59_font("mono"))
+        LText("TRỤC CẦU THANG SẮT", size=22, color="#e6f0ffaa", font=phut59_font("mono"))
         xpos 1050 ypos 320
     contains:
         Text("−15 m", size=22, color="#e6f0ffaa", font=phut59_font("mono"))
@@ -535,13 +545,13 @@ image cg blueprint:
         Text("−30 m", size=22, color="#e6f0ffaa", font=phut59_font("mono"))
         xpos 1622 ypos 650
     contains:
-        Text("−42 m  TẦNG HẦM · TIỆM CẦM ĐỒ", size=22, color="#e6f0ffcc", font=phut59_font("mono"))
+        LText("−42 m  TẦNG HẦM · TIỆM CẦM ĐỒ", size=22, color="#e6f0ffcc", font=phut59_font("mono"))
         xpos 1440 ypos 1012
     contains:
-        Text("Van xả áp phụ — kiểm tra định kỳ mỗi 72 giờ", size=22, color="#cfd9e6", italic=True)
+        LText("Van xả áp phụ — kiểm tra định kỳ mỗi 72 giờ", size=22, color="#cfd9e6", italic=True)
         xpos 1240 ypos 720
     contains:
-        Text("GA TRUNG CHUYỂN SỐ 0 — MẶT CẮT DỌC · BẢN LƯU HIỆP HỘI", size=26, color="#e6f0ff", font=phut59_font("mono"))
+        LText("GA TRUNG CHUYỂN SỐ 0 — MẶT CẮT DỌC · BẢN LƯU HIỆP HỘI", size=26, color="#e6f0ff", font=phut59_font("mono"))
         xpos 96 ypos 40
     contains:
         Text("SEALED // COLLAPSE_SECTOR_00 // PERMANENT_BURIAL", size=40, color="#ff5a5a", bold=True, outlines=[(2, "#5a0d0d", 0, 0)])
@@ -558,7 +568,7 @@ image cg blueprint:
         "images/fx/vignette.png"
         alpha 0.6
 
-## --- Ch.12: khung ảnh tĩnh của ca trực cuối (màn hình máy chẩn đoán) ------------
+
 image cg truth_frame:
     contains:
         "images/bg/bg_vault_counter.webp"
@@ -588,7 +598,7 @@ image cg truth_frame:
     contains:
         "images/fx/vignette.png"
 
-## --- Ch.13: bốn tiếng vọng quanh bàn ------------------------------------------
+
 transform echo_pose(x, d):
     xanchor 0.5 xpos x yanchor 0.0 ypos 260 zoom 0.68
     matrixcolor TintMatrix("#cbbcff") * SaturationMatrix(0.25) * BrightnessMatrix(0.06)
@@ -634,7 +644,7 @@ image cg four_echoes:
     contains:
         "images/fx/vignette.png"
 
-## --- Ch.14: nét mực "Kraft" chạm giấy ------------------------------------------
+
 transform signature_write:
     xpos 820 ypos 640
     crop (0, 0, 0, 190)
@@ -649,13 +659,13 @@ image cg signing:
         "images/cg/parts/ledger_page.png"
         warm_page
     contains:
-        Text("Xác nhận kết thúc ca trực cuối — Ga Trung Chuyển Số 0.", size=36, color="#1c2a66", italic=True)
+        LText("Xác nhận kết thúc ca trực cuối — Ga Trung Chuyển Số 0.", size=36, color="#1c2a66", italic=True)
         xpos 520 ypos 300
     contains:
-        Text("Số người có mặt: 05 · Ghi chú: không", size=34, color="#1c2a66aa", italic=True)
+        LText("Số người có mặt: 05 · Ghi chú: không", size=34, color="#1c2a66aa", italic=True)
         xpos 520 ypos 425
     contains:
-        Text("Người ký:", size=40, color="#1c2a66")
+        LText("Người ký:", size=40, color="#1c2a66")
         xpos 520 ypos 700
     contains:
         Solid("#1c2a6688", xysize=(760, 3))
@@ -677,7 +687,7 @@ image cg signing:
         "images/fx/vignette.png"
         alpha 0.7
 
-## Danh sách CG cho phòng trưng bày (Kho lưu trữ)
+
 define GALLERY_CGS = [
     ("cg mara_clock",      "Rãnh thủy ngân đứng yên"),
     ("cg ledger",          "Đừng xóa nó"),
@@ -695,7 +705,7 @@ define GALLERY_CGS = [
     ("cg ending",          "Những giờ thừa được trả lại"),
     ]
 
-## Ảnh nền & đồng hồ của sảnh chính (dùng transform trong screens.rpy)
+
 image mm_bg = ConditionSwitch(
     "'true' in persistent.endings", At("images/bg/bg_vault_counter.webp", bg_menu_warm_tf),
     "True", At("images/bg/bg_vault_counter.webp", bg_menu_tf),

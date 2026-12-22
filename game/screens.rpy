@@ -471,7 +471,7 @@ screen main_menu():
         ypos 110
         spacing 4
         text "KHO LƯU TRỮ CỦA NHỮNG GIỜ THỪA" style "mm_kicker"
-        text "Phút Thứ 59" style "mm_title"
+        text "Phút Thứ 59{#title}" style "mm_title"
         text "Tiệm cầm đồ ký ức · Ga Trung Chuyển Số 0" style "mm_sub"
 
     vbox:
@@ -499,6 +499,13 @@ screen main_menu():
 
     if persistent.loops:
         text ("ECHO_COUNT +%d" % persistent.loops) style "mm_loops" at mm_glitch
+
+    hbox:
+        xpos 110 ypos 955
+        spacing 8
+        style_prefix "mm_lang"
+        textbutton "Tiếng Việt" action Language(None)
+        textbutton "English" action Language("english")
 
     text "v[config.version]" style "mm_version"
 
@@ -811,12 +818,12 @@ screen file_slots(title):
 
                         null height 28
 
-                        text ("BIÊN LAI #%02d" % slot) style "slot_code"
+                        text (tr("BIÊN LAI #%02d") % slot) style "slot_code"
 
                         text FileTime(slot, format=_("{#file_time}%d/%m/%Y · %H:%M"), empty=_("— còn trống —")):
                             style "slot_time_text"
 
-                        text FileSaveName(slot):
+                        text l10n_save_name(FileSaveName(slot)):
                             style "slot_name_text"
 
                         key "save_delete" action FileDelete(slot)
@@ -944,6 +951,12 @@ screen preferences():
                     style_prefix "check"
                     label _("Khung thoại")
                     textbutton _("Ẩn HUD ngày") action ToggleVariable("persistent.hide_hud", True, False)
+
+                vbox:
+                    style_prefix "radio"
+                    label "Ngôn ngữ · Language"
+                    textbutton "Tiếng Việt" action Language(None)
+                    textbutton "English" action Language("english")
 
             null height 10
 
@@ -1193,7 +1206,7 @@ screen ledger():
             vbox:
                 xsize 470
                 spacing 8
-                text ("%d / %d biên lai đã ghi" % (len(keys), len(LEDGER_DB))) style "ledger_count"
+                text (tr("%d / %d biên lai đã ghi") % (len(keys), len(LEDGER_DB))) style "ledger_count"
                 null height 6
                 viewport:
                     ysize 640
@@ -1343,7 +1356,7 @@ screen gallery():
             spacing 24
 
             $ seen = len([c for c, _n in GALLERY_CGS if renpy.seen_image(c)])
-            text ("%d / %d khung ký ức đã được lưu" % (seen, len(GALLERY_CGS))) style "ledger_count"
+            text (tr("%d / %d khung ký ức đã được lưu") % (seen, len(GALLERY_CGS))) style "ledger_count"
 
             vpgrid:
                 cols 3

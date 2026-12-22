@@ -189,6 +189,13 @@ init python:
     build.classify('**/#**', None)
     build.classify('**/thumbs.db', None)
 
+    ## Khóa ký và tài nguyên chỉ dùng khi đóng gói Android: không đưa vào bản PC.
+    build.classify('*.keystore', None)
+    build.classify('android*', None)
+    build.classify('itch/**', None)
+    build.classify('log.txt', None)
+    build.classify('game/saves/**', None)
+
     ## To archive files, classify them as 'archive'.
 
     # build.classify('game/**.png', 'archive')

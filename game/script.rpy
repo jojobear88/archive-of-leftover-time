@@ -10,6 +10,7 @@ label start:
     $ truth = 0
     $ promise = { }
     $ ledger = { }
+    $ shown_day = 0
     $ hud_on = False
     show screen hud
 
@@ -43,7 +44,7 @@ label start:
     return
 
 
-## Bật HUD sau thẻ chương (nếu người chơi không tắt trong Thiết lập).
+## Bật HUD sau thẻ ngày / ngắt cảnh (nếu người chơi không tắt trong Thiết lập).
 label hud_resume:
     $ hud_on = not persistent.hide_hud
     return

@@ -98,9 +98,9 @@ init python:
 
 default diag_lines = [ ]
 
-## ----------------------------------------------------------------------------
-## HUD: ngày & đồng hồ treo tường (luôn kẹt ở phút 59)
-## ----------------------------------------------------------------------------
+
+
+
 transform hud_hand_tremble:
     transform_anchor True
     xanchor 0.5 yanchor 1.0
@@ -117,17 +117,17 @@ screen hud():
     if hud_on and not _menu and not renpy.showing("cg"):
         frame:
             style "hud_frame"
-            hbox:
-                spacing 16
-                fixed:
-                    xysize (54, 54)
-                    add Transform("gui/clock_face.png", size=(54, 54))
-                    add "gui/clock_hand.png" at hud_hand_tremble
-                vbox:
-                    yalign 0.5
-                    spacing 0
-                    text ("NGÀY %d / 7" % day) style "hud_day"
-                    text (chapter_name.upper() if chapter_name else "CA TRỰC CUỐI") style "hud_sub"
+            has hbox
+            spacing 16
+            fixed:
+                xysize (54, 54)
+                add Transform("gui/clock_face.png", size=(54, 54))
+                add "gui/clock_hand.png" at hud_hand_tremble
+            vbox:
+                yalign 0.5
+                spacing 0
+                text (tr("NGÀY %d / 7") % day) style "hud_day"
+                text (tr(day_note).upper() if day_note else tr("CA TRỰC CUỐI")) style "hud_sub"
 
 style hud_frame:
     xpos 34 ypos 26
@@ -146,41 +146,61 @@ style hud_sub:
     color "#9a917e"
     kerning 1.5
 
-## ----------------------------------------------------------------------------
-## Thẻ chương: một tờ biên lai trên nền đen
-## ----------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
 transform card_in:
     alpha 0.0 yoffset 24
     easein 1.0 alpha 1.0 yoffset 0
 
-screen chapter_card(n, title, sub):
+transform break_in:
+    alpha 0.0
+    easein 0.8 alpha 1.0
+
+screen day_card(d, note):
     zorder 150
-    modal True
     add Solid("#07080a")
     add "images/fx/vignette.png"
     frame at card_in:
         style "card_frame"
-        vbox:
+        has vbox
+        xalign 0.5
+        spacing 10
+        text "LỆNH NIÊM PHONG · HIỆU LỰC 7 NGÀY" style "card_kicker"
+        add Solid("#b08d57", xysize=(520, 2)) xalign 0.5
+        null height 10
+        text (tr("Ngày %d") % d) style "card_title"
+        null height 8
+        if note:
+            text note style "card_sub"
+        null height 18
+        hbox:
             xalign 0.5
             spacing 10
-            text ("BIÊN LAI SỐ %02d" % n) style "card_kicker"
-            add Solid("#b08d57", xysize=(520, 2)) xalign 0.5
-            null height 10
-            text ("Chương %d" % n) style "card_num"
-            text title style "card_title"
-            null height 12
-            text sub style "card_sub"
-            null height 18
-            hbox:
-                xalign 0.5
-                spacing 10
-                for i in range(1, 8):
-                    if i < day:
-                        text "◆" style "card_pip" color "#6d5a3a"
-                    elif i == day:
-                        text "◆" style "card_pip" color "#e0c07f"
-                    else:
-                        text "◇" style "card_pip" color "#4a4438"
+            for i in range(1, 8):
+                if i < d:
+                    text "◆" style "card_pip" color "#6d5a3a"
+                elif i == d:
+                    text "◆" style "card_pip" color "#e0c07f"
+                else:
+                    text "◇" style "card_pip" color "#4a4438"
+
+screen scene_break(note):
+    zorder 150
+    add Solid("#07080a")
+    add "images/fx/vignette.png"
+    if note:
+        text ("— %s —" % tr(note)) style "break_note" at break_in
 
 style card_frame:
     xalign 0.5 yalign 0.48
@@ -195,16 +215,9 @@ style card_kicker:
     kerning 6.0
     xalign 0.5
 
-style card_num:
-    font phut59_font("ui")
-    size 26
-    color "#9a917e"
-    kerning 3.0
-    xalign 0.5
-
 style card_title:
     font phut59_font("title")
-    size 64
+    size 72
     color "#f1e6cc"
     xalign 0.5
     textalign 0.5
@@ -212,7 +225,7 @@ style card_title:
 
 style card_sub:
     font phut59_font("ui")
-    size 24
+    size 26
     color "#c9a86a"
     italic True
     xalign 0.5
@@ -220,29 +233,45 @@ style card_sub:
 style card_pip:
     size 22
 
+style break_note:
+    font phut59_font("ui")
+    size 30
+    color "#c9a86a"
+    italic True
+    kerning 3.0
+    xalign 0.5 yalign 0.5
+
+
+
 label chapter_card(n, title, sub, d=None):
     if d is not None:
         $ day = d
-    $ chapter_no = n
-    $ chapter_name = title
-    $ save_name = "Chương %d · %s" % (n, title)
+    $ day_note = sub.split(" · ", 1)[1] if " · " in sub else sub
+    $ save_name = "Ngày %d · %s" % (day, title)
     $ hud_on = False
     window hide
-    show screen chapter_card(n, title, sub)
-    with Dissolve(1.0)
-    play sound tick
-    pause 2.6
+    if day != shown_day:
+        $ shown_day = day
+        show screen day_card(day, day_note)
+        with Dissolve(1.0)
+        play sound tick
+        pause 2.6
+    else:
+        show screen scene_break(day_note)
+        with Dissolve(0.8)
+        pause 1.4
     return
 
 label chapter_card_out:
-    hide screen chapter_card
+    hide screen day_card
+    hide screen scene_break
     $ hud_on = not persistent.hide_hud
     with Dissolve(1.2)
     return
 
-## ----------------------------------------------------------------------------
-## Máy chẩn đoán ma lực: màn hình CRT nhỏ góc trên phải
-## ----------------------------------------------------------------------------
+
+
+
 transform crt_in:
     alpha 0.0 zoom 0.96
     easein 0.25 alpha 1.0 zoom 1.0
@@ -261,15 +290,15 @@ screen diag(lines, tone="cyan"):
     $ col = { "cyan": "#9ff5d0", "red": "#ff8f86", "white": "#f6ecd2" }.get(tone, "#9ff5d0")
     frame at crt_in:
         style "diag_frame"
-        fixed:
-            fit_first True
-            vbox at crt_jitter:
-                spacing 6
-                text "MÁY CHẨN ĐOÁN MA LỰC · KÊNH 00" style "diag_head"
-                null height 4
-                for l in lines:
-                    text l style "diag_line" color col substitute False slow_cps 55
-            add Transform(Tile("images/fx/scanlines.png"), alpha=0.5)
+        has fixed
+        fit_first True
+        vbox at crt_jitter:
+            spacing 6
+            text "MÁY CHẨN ĐOÁN MA LỰC · KÊNH 00" style "diag_head"
+            null height 4
+            for l in lines:
+                text l style "diag_line" color col substitute False slow_cps 55
+        add Transform(Tile("images/fx/scanlines.png"), alpha=0.5)
 
 style diag_frame:
     xalign 0.97 ypos 40
@@ -288,9 +317,9 @@ style diag_line:
     size 25
     outlines [(3, "#9ff5d022", 0, 0)]
 
-## ----------------------------------------------------------------------------
-## Giấy tờ: công văn / biên lai hiện giữa màn hình
-## ----------------------------------------------------------------------------
+
+
+
 transform paper_in:
     alpha 0.0 yoffset -20 rotate -1.5
     easein 0.5 alpha 1.0 yoffset 0 rotate -1.0
@@ -299,12 +328,12 @@ screen paper_doc(title, lines):
     zorder 18
     frame at paper_in:
         style "paper_frame"
-        vbox:
-            spacing 14
-            text title style "paper_title" substitute False
-            add Solid("#7a2a2a66", xysize=(780, 2))
-            for l in lines:
-                text l style "paper_line" substitute False
+        has vbox
+        spacing 14
+        text tr(title) style "paper_title" substitute False
+        add Solid("#7a2a2a66", xysize=(780, 2))
+        for l in lines:
+            text tr(l) style "paper_line" substitute False
 
 style paper_frame:
     xalign 0.5 ypos 70
@@ -323,9 +352,9 @@ style paper_line:
     size 28
     color "#2b2418"
 
-## ----------------------------------------------------------------------------
-## Thông báo biên lai mới
-## ----------------------------------------------------------------------------
+
+
+
 transform toast_slide:
     xoffset 460 alpha 0.0
     easein 0.45 xoffset 0 alpha 1.0
@@ -336,11 +365,11 @@ screen ledger_toast(item, status, new=True):
     zorder 120
     frame at toast_slide:
         style "toast_frame"
-        vbox:
-            spacing 2
-            text ("BIÊN LAI MỚI" if new else "CẬP NHẬT BIÊN LAI") style "toast_kicker"
-            text item style "toast_item"
-            text ("Tình trạng: " + status) style "toast_status"
+        has vbox
+        spacing 2
+        text ("BIÊN LAI MỚI" if new else "CẬP NHẬT BIÊN LAI") style "toast_kicker"
+        text item style "toast_item"
+        text (tr("Tình trạng: %s") % tr(status)) style "toast_status"
     timer 4.3 action Hide("ledger_toast")
 
 style toast_frame:

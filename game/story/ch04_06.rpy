@@ -6,7 +6,7 @@
 ## Chương 4: Tọa độ mù (Tarek)
 ## -----------------------------------------------------------------------------
 label ch04:
-    call chapter_card(4, "Tọa độ mù", "Ngày 3 · Còn bốn ngày", d=3)
+    call chapter_card (4, "Tọa độ mù", "Ngày 3 · Còn năm ngày", d=3)
     scene bg counter flicker
     $ mood("flicker")
     call chapter_card_out
@@ -119,11 +119,11 @@ label ch04:
     return
 
 
-## -----------------------------------------------------------------------------
-## Chương 5: Nửa mảnh linh hồn (Vespera)
-## -----------------------------------------------------------------------------
+
+
+
 label ch05:
-    call chapter_card(5, "Nửa mảnh linh hồn", "Ngày 4 · Còn ba ngày", d=4)
+    call chapter_card (5, "Nửa mảnh linh hồn", "Ngày 4 · Còn bốn ngày", d=4)
     scene bg counter flicker
     $ mood("flicker")
     call chapter_card_out
@@ -226,11 +226,11 @@ label ch05:
     return
 
 
-## -----------------------------------------------------------------------------
-## Chương 6: Lời từ chối của máy móc
-## -----------------------------------------------------------------------------
+
+
+
 label ch06:
-    call chapter_card(6, "Lời từ chối của máy móc", "Ngày 4 · Đêm", d=4)
+    call chapter_card (6, "Lời từ chối của máy móc", "Ngày 4 · Đêm", d=4)
     scene bg counter flicker
     $ mood("flicker")
     call chapter_card_out
